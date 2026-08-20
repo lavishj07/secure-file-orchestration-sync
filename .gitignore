@@ -1,0 +1,40 @@
+# Secrets and local state
+.env
+*.pem
+*.key
+certs/
+data/
+*.db
+*.sqlite3
+logs/
+.client-data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Client runtime
+client-storage/
+uploads-staging/
+encrypted-blobs/
