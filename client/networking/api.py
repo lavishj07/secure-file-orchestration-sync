@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import math
-import ssl
 from pathlib import Path
 from typing import Any
 
@@ -105,9 +103,7 @@ class SFOSClient:
         return self.request("POST", f"{API_PREFIX}/files/{file_id}/move", json={"destination_dir": dest})
 
     def copy(self, file_id: str, dest: str, name: str | None = None) -> dict:
-        return self.request(
-            "POST", f"{API_PREFIX}/files/{file_id}/copy", json={"destination_dir": dest, "name": name}
-        )
+        return self.request("POST", f"{API_PREFIX}/files/{file_id}/copy", json={"destination_dir": dest, "name": name})
 
     def delete(self, file_id: str) -> None:
         self.request("DELETE", f"{API_PREFIX}/files/{file_id}")

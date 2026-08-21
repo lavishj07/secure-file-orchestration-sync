@@ -50,16 +50,17 @@ include = ["server*", "client*", "shared*"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+pythonpath = ["."]
 filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py312"
 exclude = ["database/migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N"]
-ignore = ["B008", "N818"]
+ignore = ["B008", "N818", "E501"]
 
 [tool.ruff.format]
 quote-style = "double"

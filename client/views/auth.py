@@ -1,13 +1,9 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 from PySide6.QtCore import QSettings, Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QFormLayout,
-    QFrame,
-    QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
@@ -187,7 +183,11 @@ class AuthView(QWidget):
             self.r_user.text().strip(),
             self.r_pass.text(),
             True,
-            {"username": self.r_user.text().strip(), "email": self.r_email.text().strip(), "password": self.r_pass.text()},
+            {
+                "username": self.r_user.text().strip(),
+                "email": self.r_email.text().strip(),
+                "password": self.r_pass.text(),
+            },
         )
         self._worker.ok.connect(self._ok)
         self._worker.fail.connect(lambda m: self.r_error.setText(m))

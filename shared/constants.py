@@ -3,6 +3,7 @@
 API_PREFIX = "/api/v1"
 PROTOCOL_VERSION = "1.0"
 
+
 class EventType:
     FILE_CREATED = "FILE_CREATED"
     FILE_UPDATED = "FILE_UPDATED"

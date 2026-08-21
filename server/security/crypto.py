@@ -15,9 +15,7 @@ class EncryptionError(RuntimeError):
 def load_key(settings: Settings | None = None) -> bytes:
     settings = settings or get_settings()
     if not settings.encryption_key:
-        raise EncryptionError(
-            "ENCRYPTION_KEY is not set. Generate a 32-byte base64 key before starting the server."
-        )
+        raise EncryptionError("ENCRYPTION_KEY is not set. Generate a 32-byte base64 key before starting the server.")
     try:
         key = base64.b64decode(settings.encryption_key)
     except Exception as exc:

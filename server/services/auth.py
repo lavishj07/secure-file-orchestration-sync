@@ -86,9 +86,7 @@ class AuthService:
             if user:
                 user.failed_logins += 1
                 if user.failed_logins >= threshold:
-                    user.locked_until = datetime.utcnow() + timedelta(
-                        minutes=self.settings.lockout_minutes
-                    )
+                    user.locked_until = datetime.utcnow() + timedelta(minutes=self.settings.lockout_minutes)
                     await self.audit.add(AuditEvent.ACCOUNT_LOCKED, "locked", user.id, ip_address=ip)
                 await self.audit.add(AuditEvent.LOGIN_FAILURE, "invalid_password", user.id, ip_address=ip)
             else:

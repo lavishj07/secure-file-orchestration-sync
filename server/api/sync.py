@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends
 
 from server.deps import current_user, file_service, sync_service
 from server.models import Session, User
@@ -52,8 +52,6 @@ async def stats(
         "quota": files.settings.max_storage_per_user,
         "free": max(0, files.settings.max_storage_per_user - user.storage_used),
         "file_count": await files.files.count_for_user(user.id),
-        "largest": [
-            {"name": item.name, "size": item.size, "path": item.logical_path} for item in largest
-        ],
+        "largest": [{"name": item.name, "size": item.size, "path": item.logical_path} for item in largest],
         "types": await files.type_distribution(user),
     }

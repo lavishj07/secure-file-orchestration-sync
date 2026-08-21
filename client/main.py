@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import sys
 
+from client.ui.theme import DARK_QSS
 from client.views.auth import AuthView
 from client.views.shell import Shell
-from client.ui.theme import DARK_QSS
 
 
 def run() -> None:

@@ -42,9 +42,7 @@ class UserRepository:
         return user
 
     async def list_users(self, offset: int = 0, limit: int = 50) -> list[User]:
-        result = await self.session.execute(
-            select(User).order_by(User.created_at.desc()).offset(offset).limit(limit)
-        )
+        result = await self.session.execute(select(User).order_by(User.created_at.desc()).offset(offset).limit(limit))
         return list(result.scalars())
 
     async def count(self) -> int:
@@ -79,9 +77,7 @@ class SessionRepository:
 
     async def list_active(self) -> list[Session]:
         now = datetime.utcnow()
-        result = await self.session.execute(
-            select(Session).where(Session.revoked.is_(False), Session.expires_at > now)
-        )
+        result = await self.session.execute(select(Session).where(Session.revoked.is_(False), Session.expires_at > now))
         return list(result.scalars())
 
     async def revoke_others(self, user_id: str, keep_id: str) -> int:
@@ -103,22 +99,16 @@ class FileRepository:
 
     async def get_by_path(self, owner_id: str, logical_path: str) -> FileRecord | None:
         result = await self.session.execute(
-            select(FileRecord).where(
-                FileRecord.owner_id == owner_id, FileRecord.logical_path == logical_path
-            )
+            select(FileRecord).where(FileRecord.owner_id == owner_id, FileRecord.logical_path == logical_path)
         )
         return result.scalar_one_or_none()
 
     async def children(self, owner_id: str, parent_id: str | None) -> list[FileRecord]:
         stmt: Select[tuple[FileRecord]]
         if parent_id is None:
-            stmt = select(FileRecord).where(
-                FileRecord.owner_id == owner_id, FileRecord.parent_id.is_(None)
-            )
+            stmt = select(FileRecord).where(FileRecord.owner_id == owner_id, FileRecord.parent_id.is_(None))
         else:
-            stmt = select(FileRecord).where(
-                FileRecord.owner_id == owner_id, FileRecord.parent_id == parent_id
-            )
+            stmt = select(FileRecord).where(FileRecord.owner_id == owner_id, FileRecord.parent_id == parent_id)
         result = await self.session.execute(stmt.order_by(FileRecord.is_dir.desc(), FileRecord.name))
         return list(result.scalars())
 
@@ -157,9 +147,7 @@ class FileRepository:
         return list(result.scalars())
 
     async def count_for_user(self, owner_id: str) -> int:
-        result = await self.session.execute(
-            select(func.count(FileRecord.id)).where(FileRecord.owner_id == owner_id)
-        )
+        result = await self.session.execute(select(func.count(FileRecord.id)).where(FileRecord.owner_id == owner_id))
         return int(result.scalar_one())
 
     async def largest(self, owner_id: str, limit: int = 5) -> list[FileRecord]:
@@ -211,9 +199,7 @@ class VersionRepository:
 
     async def list_for_file(self, file_id: str) -> list[FileVersion]:
         result = await self.session.execute(
-            select(FileVersion)
-            .where(FileVersion.file_id == file_id)
-            .order_by(FileVersion.version.desc())
+            select(FileVersion).where(FileVersion.file_id == file_id).order_by(FileVersion.version.desc())
         )
         return list(result.scalars())
 
@@ -243,10 +229,7 @@ class TransferRepository:
 
     async def list_for_user(self, user_id: str, limit: int = 50) -> list[Transfer]:
         result = await self.session.execute(
-            select(Transfer)
-            .where(Transfer.user_id == user_id)
-            .order_by(Transfer.created_at.desc())
-            .limit(limit)
+            select(Transfer).where(Transfer.user_id == user_id).order_by(Transfer.created_at.desc()).limit(limit)
         )
         return list(result.scalars())
 

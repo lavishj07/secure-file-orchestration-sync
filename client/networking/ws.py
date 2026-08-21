@@ -4,8 +4,7 @@ import json
 import random
 import ssl
 import threading
-import time
-from typing import Callable
+from collections.abc import Callable
 
 from websockets.sync.client import connect
 

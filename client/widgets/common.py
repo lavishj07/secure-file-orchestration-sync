@@ -66,9 +66,7 @@ class BarChart(QWidget):
 class Toast(QLabel):
     def __init__(self, parent: QWidget) -> None:
         super().__init__(parent)
-        self.setStyleSheet(
-            "background:#111827; color:white; border-radius:12px; padding:10px 16px; font-weight:600;"
-        )
+        self.setStyleSheet("background:#111827; color:white; border-radius:12px; padding:10px 16px; font-weight:600;")
         self.hide()
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)

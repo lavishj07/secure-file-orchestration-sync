@@ -60,15 +60,11 @@ class Blob(TimestampMixin, Base):
 
 class FileRecord(TimestampMixin, Base):
     __tablename__ = "files"
-    __table_args__ = (
-        UniqueConstraint("owner_id", "logical_path", name="uq_owner_path"),
-    )
+    __table_args__ = (UniqueConstraint("owner_id", "logical_path", name="uq_owner_path"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
     owner_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    parent_id: Mapped[str | None] = mapped_column(
-        ForeignKey("files.id", ondelete="CASCADE"), nullable=True, index=True
-    )
+    parent_id: Mapped[str | None] = mapped_column(ForeignKey("files.id", ondelete="CASCADE"), nullable=True, index=True)
     name: Mapped[str] = mapped_column(String(255), index=True)
     logical_path: Mapped[str] = mapped_column(String(2048), index=True)
     is_dir: Mapped[bool] = mapped_column(Boolean, default=False)

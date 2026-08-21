@@ -48,7 +48,12 @@ async def test_corrupted_chunk_rejected(client):
     init = await client.post(
         "/api/v1/uploads/init",
         headers=h,
-        json={"path": "/x.txt", "size": len(payload), "chunk_size": 1024, "content_hash": hashlib.sha256(payload).hexdigest()},
+        json={
+            "path": "/x.txt",
+            "size": len(payload),
+            "chunk_size": 1024,
+            "content_hash": hashlib.sha256(payload).hexdigest(),
+        },
     )
     tid = init.json()["transfer_id"]
     put = await client.put(

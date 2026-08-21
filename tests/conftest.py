@@ -45,15 +45,14 @@ def settings(tmp_path: Path) -> Settings:
 async def client(settings: Settings) -> AsyncIterator[AsyncClient]:
     app = create_app(settings)
     from server.main import lifespan
+
     async with lifespan(app):
         transport = ASGITransport(app=app)
         async with AsyncClient(transport=transport, base_url="http://test") as ac:
             yield ac
 
 
-async def register_and_login(
-    client: AsyncClient, username: str = "alice", password: str = "AlicePass!23"
-) -> str:
+async def register_and_login(client: AsyncClient, username: str = "alice", password: str = "AlicePass!23") -> str:
     await client.post(
         "/api/v1/auth/register",
         json={

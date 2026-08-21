@@ -5,8 +5,7 @@ from collections.abc import AsyncIterator
 from fastapi import Depends, Header, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from server.config import Settings, get_settings
-from server.db import session_factory
+from server.config import Settings
 from server.errors import AppError
 from server.models import Session, User
 from server.security.rate_limit import client_ip, limiter

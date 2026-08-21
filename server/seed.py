@@ -10,7 +10,6 @@ from server.models import AuditLog, FileRecord, SystemConfig, Transfer, User
 from server.security.passwords import hash_password
 from shared.constants import Role
 
-
 DEMO_ADMIN_PASSWORD = "AdminDemo!234"  # development-only
 DEMO_USER_PASSWORD = "UserDemo!2345"  # development-only
 

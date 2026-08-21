@@ -3,12 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QAction, QKeySequence, QShortcut
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
-    QComboBox,
     QDialog,
     QFileDialog,
     QFormLayout,
@@ -29,7 +28,6 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
-    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -39,7 +37,6 @@ from client.networking.ws import RealtimeClient
 from client.services.sync_engine import LocalIndex
 from client.ui.theme import DARK_QSS, LIGHT_QSS
 from client.widgets.common import BarChart, Card, StatCard, Toast, TransferRow
-
 
 NAV = [
     ("Dashboard", "dashboard"),
@@ -674,7 +671,9 @@ class Shell(QMainWindow):
             self.users_table.setItem(r, 4, QTableWidgetItem(str(u.get("storage_used", 0))))
         self.audit_list.clear()
         for row in audit[:40]:
-            self.audit_list.addItem(f"{row['created_at'][:19]}  {row['event']}  {row['result']}  {row.get('resource') or ''}")
+            self.audit_list.addItem(
+                f"{row['created_at'][:19]}  {row['event']}  {row['result']}  {row.get('resource') or ''}"
+            )
         self.cfg_size.setValue(cfg["max_file_size"])
         self.cfg_quota.setValue(cfg["max_storage_per_user"])
         self.cfg_timeout.setValue(cfg["session_timeout_minutes"])
@@ -722,7 +721,14 @@ class Shell(QMainWindow):
         self.table.setRowCount(0)
         self.rows = items
         for item in items:
-            self._add_row(item["name"], item.get("mime_type") or "", item["size"], str(item["updated_at"])[:19], (item.get("content_hash") or "")[:12], item)
+            self._add_row(
+                item["name"],
+                item.get("mime_type") or "",
+                item["size"],
+                str(item["updated_at"])[:19],
+                (item.get("content_hash") or "")[:12],
+                item,
+            )
 
     def _on_event(self, event: dict) -> None:
         kind = event.get("type")

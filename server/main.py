@@ -13,7 +13,7 @@ from server.config import Settings, get_settings
 from server.db import create_engine, init_db, session_factory
 from server.errors import AppError, app_error_handler, http_error_handler, unhandled_error_handler
 from server.logging_setup import configure_logging, get_logger
-from server.metrics import ACTIVE_CONNECTIONS, prometheus_bytes, snapshot
+from server.metrics import ACTIVE_CONNECTIONS, prometheus_bytes
 from server.seed import seed_if_empty
 from server.storage.blobs import EncryptedBlobStore
 from server.workers.pool import WorkerPool
@@ -118,9 +118,7 @@ def run() -> None:
     }
     if settings.tls_enabled:
         if not settings.tls_cert.exists() or not settings.tls_key.exists():
-            raise SystemExit(
-                "TLS certificate or key is missing. Run python scripts/generate_certificate.py first."
-            )
+            raise SystemExit("TLS certificate or key is missing. Run python scripts/generate_certificate.py first.")
         kwargs["ssl_certfile"] = str(settings.tls_cert)
         kwargs["ssl_keyfile"] = str(settings.tls_key)
     elif not settings.allow_insecure_http:

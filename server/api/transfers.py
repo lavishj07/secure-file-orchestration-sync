@@ -37,9 +37,7 @@ async def upload_init(
 ):
     limiter.check(f"upload:{client_ip(request)}", request.app.state.settings.rate_limit_upload_init)
     user, _ = pair
-    return await transfers.init_upload(
-        user, body.path, body.size, body.chunk_size, body.content_hash, body.mime_type
-    )
+    return await transfers.init_upload(user, body.path, body.size, body.chunk_size, body.content_hash, body.mime_type)
 
 
 @router.get("/uploads/{transfer_id}", response_model=UploadInitResponse)
