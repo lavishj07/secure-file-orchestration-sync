@@ -74,8 +74,12 @@ class AuthService:
         cfg = await self.config.get()
         if cfg:
             threshold = cfg.login_attempt_threshold
-        if user and user.locked_until and user.locked_until > datetime.utcnow():
+        locked = user.locked_until if user else None
+        if locked and locked.tzinfo is not None:
+            locked = locked.replace(tzinfo=None)
+        if user and locked and locked > datetime.utcnow():
             await self.audit.add(AuditEvent.ACCOUNT_LOCKED, "denied", user.id, ip_address=ip)
+            await self.session.commit()
             raise AppError(ErrorCode.ACCOUNT_LOCKED, "Account is temporarily locked.", 423)
         if user is None or not verify_password(password, user.password_hash):
             snapshot.record_auth_failure()
@@ -89,6 +93,7 @@ class AuthService:
                 await self.audit.add(AuditEvent.LOGIN_FAILURE, "invalid_password", user.id, ip_address=ip)
             else:
                 await self.audit.add(AuditEvent.LOGIN_FAILURE, "unknown_user", ip_address=ip)
+            await self.session.commit()
             raise AppError(ErrorCode.UNAUTHORIZED, "Invalid username or password.", 401)
         if not user.is_active:
             raise AppError(ErrorCode.FORBIDDEN, "Account is disabled.", 403)

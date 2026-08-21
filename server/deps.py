@@ -32,8 +32,8 @@ async def get_db(request: Request) -> AsyncIterator[AsyncSession]:
         await session.close()
 
 
-def settings_dep() -> Settings:
-    return get_settings()
+def settings_dep(request: Request) -> Settings:
+    return request.app.state.settings
 
 
 def store_dep(request: Request) -> EncryptedBlobStore:

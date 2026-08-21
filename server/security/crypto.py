@@ -34,7 +34,6 @@ class AesGcmStorage:
         self._aes = AESGCM(key)
 
     def encrypt(self, plaintext: bytes, aad: bytes = b"") -> bytes:
-        nonce = AESGCM.generate_key(bit_length=96)[:12]
         # AESGCM.generate_key is for keys; use os.urandom via cryptography recommended path
         from os import urandom
 
