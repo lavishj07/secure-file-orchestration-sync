@@ -38,3 +38,9 @@ coverage.xml
 client-storage/
 uploads-staging/
 encrypted-blobs/
+
+# Web / Vercel
+web/node_modules/
+web/.next/
+web/out/
+.vercel/

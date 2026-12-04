@@ -1,6 +1,11 @@
 # Secure File Orchestration & Synchronization System
 
-SFOS is a client-server vault for managing, transferring, and synchronizing files over TLS. Metadata lives in a relational database. File bytes are stored as AES-256-GCM ciphertext. The desktop client is a PySide6 application with dark and light themes.
+SFOS is a client-server vault for managing, transferring, and synchronizing files over TLS. Metadata lives in a relational database. File bytes are stored as AES-256-GCM ciphertext.
+
+There are two clients:
+
+* **Web vault** (`web/`) — Next.js app with a modern dashboard, deployable on **Vercel**
+* **Desktop client** (`client/`) — PySide6 for local TLS development
 
 This repository is intended as an interview-ready systems project: networking, security, concurrency, and a real GUI — not a toy CRUD app.
 
@@ -8,7 +13,10 @@ This repository is intended as an interview-ready systems project: networking, s
 
 ```mermaid
 graph TD
+    Web["Next.js web vault"] -->|HTTPS| NodeAPI["Vercel Node API routes"]
     Client["PySide6 desktop client"] -->|TLS 1.2+/1.3| API["FastAPI + Uvicorn"]
+    Web --> NodeAPI
+    NodeAPI --> EncWeb["AES-GCM blobs"]
     API --> Auth["Argon2id sessions + RBAC"]
     API --> Files["File / version / search services"]
     API --> Transfers["Chunked upload/download"]
@@ -51,13 +59,14 @@ See [docs/security.md](docs/security.md) and [docs/threat-model.md](docs/threat-
 
 ## Technology stack
 
-Python 3.12+, FastAPI, Uvicorn, Pydantic, SQLAlchemy, Alembic, Argon2, cryptography, Prometheus client, PySide6, pytest, Docker, GitHub Actions.
+Python 3.12+, FastAPI, Uvicorn, Pydantic, SQLAlchemy, Alembic, Argon2, cryptography, Prometheus client, PySide6, Next.js 14, Tailwind CSS, pytest, Docker, GitHub Actions, Vercel.
 
 ## Project structure
 
 ```text
+web/        Next.js vault UI + Vercel API (auth, files, chunks, sync, admin)
 client/     desktop GUI, HTTP/WS client, local sync index
-server/     API, auth, services, storage, workers, metrics
+server/     FastAPI API, auth, services, storage, workers, metrics
 shared/     protocol constants, schemas, path rules
 database/   Alembic migrations
 tests/      unit, integration, security
@@ -84,7 +93,28 @@ Copy `.env.example` to `.env`. Never commit `.env`. Required:
 - `ENCRYPTION_KEY` (32 bytes, base64)
 - `TLS_CERT` / `TLS_KEY` when `TLS_ENABLED=true`
 
-## Running locally
+## Web app (recommended UI)
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 — landing page, sign-in, and the vault.
+
+## Deploy on Vercel
+
+1. Import this GitHub repository into Vercel.
+2. Set **Root Directory** to `web`.
+3. Framework Preset: Next.js (auto).
+4. Optional env: `ENCRYPTION_KEY` (32-byte base64). Generate with  
+   `python -c "import os,base64; print(base64.b64encode(os.urandom(32)).decode())"`
+5. Deploy.
+
+Hobby/serverless notes: blob metadata lives in a JSON store (`/tmp` on Vercel). Cold starts reset in-memory state unless the tmp file survives. For a durable production vault, point a FastAPI replica at PostgreSQL + object storage; the web UI protocol stays the same (`/api/v1/...`).
+
+## Running the Python server + desktop client
 
 ```bash
 python -m server
